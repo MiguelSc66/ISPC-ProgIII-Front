@@ -1,0 +1,61 @@
+<div class="login-page">
+  <div class="login-card">
+    <header class="login-card__header">
+      <h1 class="login-card__title">Iniciar sesión</h1>
+      <p class="login-card__subtitle">Ingresá tus credenciales para continuar</p>
+    </header>
+
+        <form class="login-form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+          <div class="field">
+            <label class="field__label" for="username">Usuario</label>
+            <input
+              class="field__input"
+              type="text"
+              id="username"
+              formControlName="username"
+              autocomplete="username"
+              placeholder="tu_usuario"
+              [class.ng-invalid]="loginForm.get('username')?.invalid && loginForm.get('username')?.touched"
+            />
+            <span class="field__error" *ngIf="loginForm.get('username')?.invalid && loginForm.get('username')?.touched">
+              Ingrese su usuario
+            </span>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="password">Contraseña</label>
+            <input
+              class="field__input"
+              type="password"
+              id="password"
+              formControlName="password"
+              autocomplete="current-password"
+              placeholder="••••••••"
+              [class.ng-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+            />
+            <span class="field__error" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+              Ingrese su contraseña
+            </span>
+          </div>
+
+          <div class="field field--checkbox">
+            <input type="checkbox" id="rememberMe" formControlName="rememberMe" />
+            <label class="field__label" for="rememberMe">Recordarme</label>
+          </div>
+
+          <button class="login-btn" type="submit" [disabled]="!loginForm.valid || loading">
+            <span *ngIf="loading" class="spinner"></span>
+            {{ loading ? 'Entrando...' : 'Entrar' }}
+          </button>
+
+          <p class="auth-footer">
+            <a routerLink="/forgot-password">Olvidé mi contraseña</a>
+          </p>
+
+          <p class="auth-footer">
+            ¿No tenés cuenta?
+            <a routerLink="/register">Registrate</a>.
+          </p>
+        </form>
+  </div>
+</div>

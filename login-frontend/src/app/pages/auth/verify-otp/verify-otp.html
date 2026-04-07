@@ -1,0 +1,36 @@
+<div class="login-page">
+  <div class="login-card">
+    <header class="login-card__header">
+      <h1 class="login-card__title">Verificar código</h1>
+      <p class="login-card__subtitle">Ingresá el código de 6 dígitos enviado a {{ email }}</p>
+    </header>
+
+    <form class="login-form" [formGroup]="verifyForm" (ngSubmit)="onSubmit()">
+      <div class="field">
+        <label class="field__label" for="code">Código OTP</label>
+        <input
+          class="field__input"
+          type="text"
+          id="code"
+          formControlName="code"
+          placeholder="123456"
+          maxlength="6"
+          [class.ng-invalid]="verifyForm.get('code')?.invalid && verifyForm.get('code')?.touched"
+        />
+        <span class="field__error" *ngIf="verifyForm.get('code')?.invalid && verifyForm.get('code')?.touched">
+          Debe ingresar un código válido de 6 dígitos
+        </span>
+      </div>
+
+      <button class="login-btn" type="submit" [disabled]="!verifyForm.valid || loading">
+        <span *ngIf="loading" class="spinner"></span>
+        {{ loading ? 'Verificando...' : 'Verificar código' }}
+      </button>
+
+      <p class="auth-footer">
+        ¿No recibiste el código?
+        <a routerLink="/forgot-password">Reenviar</a>.
+      </p>
+    </form>
+  </div>
+</div>
